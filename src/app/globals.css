@@ -1,26 +1,161 @@
 @import "tailwindcss";
 
+/* ===== NEXUS DASHBOARD — Global Design System ===== */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg-primary: #000000;
+  --bg-card: #0f0f0f;
+  --accent: #00ffd5;
+  --accent-dim: #00ffd520;
+  --accent-glow: #00ffd540;
+  --text-primary: #ffffff;
+  --text-secondary: #a0a0a0;
+  --text-muted: #555555;
+  --border-subtle: #1a1a1a;
+  --border-accent: #00ffd530;
+  --radius: 18px;
+  --font-sans: "Inter", sans-serif;
 }
 
+/* Tailwind v4 theme inline tokens */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: var(--bg-primary);
+  --color-foreground: var(--text-primary);
+  --color-card: var(--bg-card);
+  --color-accent: var(--accent);
+  --color-accent-dim: var(--accent-dim);
+  --color-accent-glow: var(--accent-glow);
+  --color-muted: var(--text-secondary);
+  --color-border: var(--border-subtle);
+  --color-border-accent: var(--border-accent);
+  --font-sans: var(--font-sans);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ===== Base Reset & Typography ===== */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ===== Scrollbar Styling ===== */
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1a1a1a;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #333;
+}
+
+/* ===== Glass Card Utility ===== */
+
+.glass-card {
+  background: rgba(15, 15, 15, 0.7);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius);
+  box-shadow:
+    0 0 30px rgba(0, 255, 213, 0.03),
+    0 8px 32px rgba(0, 0, 0, 0.4);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-card:hover {
+  border-color: var(--border-accent);
+  box-shadow:
+    0 0 40px rgba(0, 255, 213, 0.06),
+    0 12px 48px rgba(0, 0, 0, 0.5);
+  transform: translateY(-2px);
+}
+
+/* ===== Neon Loader Spinner ===== */
+
+@keyframes neon-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes neon-pulse {
+  0%, 100% {
+    box-shadow: 0 0 8px var(--accent-glow);
+  }
+  50% {
+    box-shadow: 0 0 20px var(--accent), 0 0 40px var(--accent-dim);
+  }
+}
+
+.neon-spinner {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 3px solid transparent;
+  border-top-color: var(--accent);
+  animation: neon-spin 0.8s linear infinite;
+  filter: drop-shadow(0 0 6px var(--accent-glow));
+}
+
+/* ===== Pulse animation for crypto values ===== */
+
+@keyframes value-pulse {
+  0% {
+    text-shadow: 0 0 0 transparent;
+  }
+  50% {
+    text-shadow: 0 0 12px var(--accent-glow);
+  }
+  100% {
+    text-shadow: 0 0 0 transparent;
+  }
+}
+
+.value-pulse {
+  animation: value-pulse 1.5s ease-in-out;
+}
+
+/* ===== Status Dot ===== */
+
+@keyframes online-pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.4;
+  }
+}
+
+.status-online {
+  animation: online-pulse 2s ease-in-out infinite;
+}
+
+/* ===== Selection ===== */
+
+::selection {
+  background: var(--accent-dim);
+  color: var(--accent);
 }
